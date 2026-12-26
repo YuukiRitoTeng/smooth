@@ -54,7 +54,18 @@ fn main() {
         }
     };
     let _ = unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
-    smooth_core::i18n::set_polish(util::system_look().polish);
+    {
+        use smooth_core::config::Lang;
+        let look = util::system_look();
+        smooth_core::i18n::set_lang(if look.polish {
+            Lang::Pl
+        } else if look.chinese {
+            Lang::Zh
+        } else {
+            Lang::En
+        });
+        smooth_compose::painter::set_chinese_font_locale(smooth_core::i18n::chinese());
+    }
     match first {
         "" | "--try" => run(first == "--try"),
         "--render" => {
