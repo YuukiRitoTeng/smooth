@@ -34,7 +34,16 @@ pub struct TextStyle {
     pub wrap: bool,
 }
 
-type Key = (u32, u16, Align, bool, bool);
+type Key = (u32, u16, Align, bool, bool, bool);
+
+thread_local! {
+    static CHINESE_LOCALE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// 中文界面让 CreateTextFormat 带上 zh-CN locale，DirectWrite 回退字体选微软雅黑而不是日文字体。
+pub fn set_chinese_font_locale(on: bool) {
+    CHINESE_LOCALE.with(|c| c.set(on));
+}
 
 /// Fonts; the same for every device.
 pub struct Shared {
@@ -82,7 +91,8 @@ impl Shared {
         }
     }
     fn format(&self, size: f32, weight: u16, align: Align, wrap: bool, icon: bool) -> Result<IDWriteTextFormat> {
-        let key = ((size * 100.0) as u32, weight, align, wrap, icon);
+        let zh = CHINESE_LOCALE.with(|c| c.get());
+        let key = ((size * 100.0) as u32, weight, align, wrap, icon, zh);
         if let Some(f) = self.formats.borrow().get(&key) {
             return Ok(f.clone());
         }
@@ -95,7 +105,7 @@ impl Shared {
             } else {
                 fam.0.clone()
             };
-            let f = self.dwrite.CreateTextFormat(&name, None, DWRITE_FONT_WEIGHT(weight as i32), DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!(""))?;
+            let f = self.dwrite.CreateTextFormat(&name, None, DWRITE_FONT_WEIGHT(weight as i32), DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, if zh { w!("zh-CN") } else { w!("") })?;
             f.SetTextAlignment(match align {
                 Align::Left => DWRITE_TEXT_ALIGNMENT_LEADING,
                 Align::Center => DWRITE_TEXT_ALIGNMENT_CENTER,

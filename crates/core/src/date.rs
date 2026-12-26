@@ -89,7 +89,13 @@ pub fn clock(minutes: i64, h24: bool) -> String {
     if h24 {
         format!("{h}:{m:02}")
     } else {
-        format!("{}:{m:02} {}", if h % 12 == 0 { 12 } else { h % 12 }, if h < 12 { "AM" } else { "PM" })
+        let hour = if h % 12 == 0 { 12 } else { h % 12 };
+        if crate::i18n::chinese() {
+            let ap = if h < 12 { crate::i18n::tr("AM") } else { crate::i18n::tr("PM") };
+            format!("{ap}{hour}:{m:02}")
+        } else {
+            format!("{}:{m:02} {}", hour, if h < 12 { "AM" } else { "PM" })
+        }
     }
 }
 

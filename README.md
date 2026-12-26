@@ -1,164 +1,159 @@
-<p align="center"><img src="docs/images/banner.webp" width="100%" alt="The bar over three wallpapers: its glass takes their colours while the pill shows music, a message and the volume"></p>
+[简体中文](README.md) | [English](README.en.md)
+
+<p align="center"><img src="docs/images/banner.webp" width="100%" alt="横贯三种壁纸的任务栏：玻璃材质随壁纸变色，中间的胶囊显示音乐、消息和音量"></p>
 <h1 align="center">Smooth</h1>
-<p align="center">A shell for Windows 11: a floating bar of glass islands, and one pill that grows into whatever you need.</p>
+<p align="center">Windows 11 桌面外壳：一条由玻璃质感小岛组成的浮动任务栏，中间是一颗能变成你所需功能的胶囊。</p>
 
-![Dark theme: quick settings, home panel and Start above the bar](docs/images/dark.jpg)
+![深色主题：任务栏上方打开快速设置、主面板和开始菜单](docs/images/dark.jpg)
 
-Smooth takes the place of the taskbar, the Start menu, Alt+Tab and the quick settings. It is one native program
-written in Rust, drawn by the compositor that Windows itself uses. No browser engine, no background service, no account.
+Smooth 替代 Windows 的任务栏、开始菜单、Alt+Tab 和快速设置。它只有一个用 Rust 编写的原生程序，
+由 Windows 自己的合成器绘制。没有浏览器内核，没有后台服务，也不需要账户。
 
-> **State: 0.5, early.** It runs, and it is careful with your taskbar, but it is young, so expect
-> rough edges. `smooth --try` starts it next to the normal taskbar and changes nothing.
+> **状态：0.5，早期阶段。** 它能正常运行，也会小心对待你的任务栏，但毕竟还很年轻，难免有粗糙之处。
+> 运行 `smooth --try` 可以只在正常任务栏旁边试用，不改动任何系统设置。
 
-## What it does
+## 它能做什么
 
-**The bar** has one island per thing: apps, date and weather, memory, processor, disks, network, AI plan limits, GitHub
-activity, screen time, wallpaper. Drag islands and apps to reorder them. Icons grow under the pointer, windows show live
-previews that can be dragged to where the window should go, a program that wants you turns amber. It appears on every
-screen, at the bottom or at the top, and always in the middle, whatever is on it. It can hide by itself, always or only
-while a window reaches it: touch the edge of the screen and it comes out from under the pointer, spreading to both
-sides.
+**任务栏**上的每一项功能都是一个岛：应用、日期天气、内存、处理器、磁盘、网络、AI 额度、GitHub
+动态、屏幕时间、壁纸。拖动岛和应用图标即可调整顺序。指针移过时图标会放大，窗口有实时预览，
+还能把预览拖到你想让窗口去的位置；有程序找你时图标会变成琥珀色。每块屏幕都能显示，可放在底部或顶部，
+内容多少都保持居中。它可以自动隐藏——总是隐藏，或只在窗口碰到它时隐藏：碰一下屏幕边缘，它就会从指针下方展开。
 
-Hover over a player on the bar to play, pause or skip tracks from its window preview. Smooth shows the controls the
-player offers to Windows when it can match the app to a single media session. Turn off *Settings → Home panel → Music*
-to hide these controls.
+把鼠标悬停在任务栏播放器上，即可从它的窗口预览里播放、暂停或切歌。Smooth 在能把应用匹配到唯一的媒体会话时，
+会显示播放器提供给 Windows 的控制项。可以在 *设置 → 主面板 → 音乐* 中关闭这些控制项。
 
-**It answers to the touch.** Icons give way when pressed and hop when they open something, until its window is there. Buttons
-light up from the point of the click, islands rise to meet the pointer. There is a calm style without the bounces, and
-three speeds.
+**它对手指般的触摸都有回应。** 图标按下时会退让，打开程序时会轻轻跳起，直到窗口出现。按钮会亮起点击的位置，
+岛会升起来迎接指针。也有不带弹跳效果的平静风格，并提供三档速度。
 
-**The pill** in the middle shows what matters now: the music with a live sound wave, a running timer, the next event, a
-notification, a volume change, a microphone or camera in use, a login code to copy. Click it and it becomes the home panel:
+**中间的胶囊**显示此刻要紧的事：带实时声波的音乐、正在计时的倒计时、下一个日程、一条通知、音量变化、
+正在使用的麦克风或摄像头，以及一键复制的登录验证码。点一下它就会展开成主面板：
 
-- player with seeking, timer and focus mode;
-- stash: the last things you copied, and files you dropped on the pill, ready to be dragged out again into any program;
-- to-do list, notifications, calendar. “Dentist at 3 pm tomorrow” is enough to add an event.
+- 播放器（支持拖动进度、计时器与专注模式）；
+- 暂存区：最近复制的内容，以及拖到胶囊上的文件，随时可以再拖回任何程序；
+- 待办、通知、日历。“明天下午3点看牙医”这样一句话就能添加日程。
 
-**What you copied** opens with <kbd>Win</kbd>+<kbd>V</kbd>: texts, links, colours, files, and pictures you can actually see.
-Type to search, arrows to choose, and <kbd>Enter</kbd> puts it right where you were typing. What you use often can be kept for good.
+**复制过的内容**按 <kbd>Win</kbd>+<kbd>V</kbd> 打开：文字、链接、颜色、文件，以及真正能看到的图片。
+输入即搜索，方向键选择，<kbd>Enter</kbd> 直接粘贴回你刚才输入的位置。常用的内容可以永久保留。
 
-**A screenshot** flies into the pill and waits there for a few seconds. Drag it straight into a chat or a folder, or point at it for a
-closer look and draw on it. If you do nothing, it goes away by itself, and is in the list if you need it later.
+**截图**会飞进胶囊并停留几秒。你可以直接把它拖进聊天窗口或文件夹，也可以悬停放大、在上面涂鸦。
+不做任何操作它会自己消失，之后还能在列表里找到。
 
-![The clipboard list and a screenshot in the pill](docs/images/clipboard.jpg)
+![胶囊里的剪贴板列表与一张截图](docs/images/clipboard.jpg)
 
-**Start and search** open with the Windows key: apps, Steam games, settings, files, sums, a few words with a meaning
-of their own (`timer 10`, `yt lo-fi`, `gh rust`), and the web. A right click on an app pins it, runs it as administrator, shows where
-its file is, or uninstalls it.
+**开始与搜索**按 Windows 键打开：应用、Steam 游戏、设置、文件、算式，以及有专属含义的短命令
+（如 `timer 10`、`yt lo-fi`、`gh rust`）和网页搜索。右键点击应用可固定到开始、以管理员身份运行、
+打开所在文件夹或卸载。
 
-**Alt+Tab** shows live windows. Type to filter, press a number to jump, Delete to close.
+**Alt+Tab** 显示实时窗口预览。输入可筛选，按数字直接跳转，Delete 关闭窗口。
 
-**AI plan limits** of all your accounts are one small mark on the bar, a ring for each that empties as the plan is used,
-quiet until little is left. A click shows how much of every limit is left, when it starts over, and whether it will last at
-this pace. The numbers come from what other programs keep on your computer: [T3 Code](https://github.com/pingdotgg/t3code)
-(every account you use in it), Claude Code, Codex, or [any file or address of your own](#limits-from-anywhere).
+**AI 额度**把多个账户汇总成任务栏上的一个小标记：每个额度一个圆环，用量越多圆环越少，快用完时才会显眼。
+点一下就能看到每个额度还剩多少、何时重置，以及按当前速度能否撑到重置。数据来自其他程序保存在你电脑上的文件：
+[T3 Code](https://github.com/pingdotgg/t3code)（你在里面使用的每个账户）、Claude Code、Codex，或
+[你自己的任意文件或地址](#任意来源的额度)。
 
-**Agents.** If you let several of them work in T3 Code, the pill can tell you when one is done, has a question or needs your
-permission, and a click opens that thread. Off until you switch it on under *Notifications*.
+**智能体。** 如果你让多个智能体在 T3 Code 里干活，胶囊可以在其中一个完成、提问或等待授权时提醒你，
+点击即可打开对应对话。默认关闭，可在 *通知* 设置中开启。
 
-**Quick settings** hold Wi-Fi, Bluetooth, sound output, a volume for every app, brightness (external monitors too), power
-mode, colour picker, night light, and the icons other programs keep in the notification area.
+**快速设置**包含 Wi-Fi、蓝牙、声音输出、每个应用的独立音量、亮度（外接显示器也支持）、电源模式、
+取色器、夜间模式和别的程序放在通知区域的图标。
 
-![Light theme: weather, home panel and Start](docs/images/light.jpg)
+![浅色主题：天气、主面板与开始菜单](docs/images/light.jpg)
 
-Colours follow the wallpaper. There is a dark and a light theme, English and Polish, keyboard control everywhere, names
-and values for screen readers, and no movement when Windows is told to show no animations.
+颜色跟随壁纸。有深色和浅色两套主题，支持简体中文、英文和波兰语，随处可用键盘操作，为屏幕阅读器提供名称和数值，
+在 Windows 关闭动画效果时也不会播放多余动效。
 
-| Keys | |
+| 按键 | 作用 |
 |---|---|
-| <kbd>Win</kbd> | Start and search |
-| <kbd>Win</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | that app on the bar; with <kbd>Shift</kbd> a new window |
-| <kbd>Win</kbd>+<kbd>A</kbd> | quick settings |
-| <kbd>Win</kbd>+<kbd>B</kbd> | focus the first notification-area icon in quick settings. Use the arrows to choose one and <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key to open its menu |
-| <kbd>Win</kbd>+<kbd>V</kbd> | what you copied; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copies it without pasting, <kbd>Ctrl</kbd>+<kbd>P</kbd> keeps it, <kbd>Ctrl</kbd>+<kbd>Tab</kbd> shows only pictures, texts or files |
-| <kbd>Alt</kbd>+<kbd>Tab</kbd> | windows |
-| middle click on an app | new window by default. Turn on *Settings → Bar → Apps → Middle-click to close an app* to close all its windows instead |
-| drag a window's preview | move the window there, also to another screen; <kbd>Esc</kbd> puts it back |
-| right click | menu; <kbd>Shift</kbd>+right click on a notification-area icon to pin it, unpin it or end its program |
+| <kbd>Win</kbd> | 开始与搜索 |
+| <kbd>Win</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | 打开任务栏上对应的应用；加 <kbd>Shift</kbd> 打开新窗口 |
+| <kbd>Win</kbd>+<kbd>A</kbd> | 快速设置 |
+| <kbd>Win</kbd>+<kbd>B</kbd> | 聚焦快速设置里的第一个托盘图标。用方向键选择，按 <kbd>Shift</kbd>+<kbd>F10</kbd> 或菜单键打开它的菜单 |
+| <kbd>Win</kbd>+<kbd>V</kbd> | 你复制的内容；<kbd>Ctrl</kbd>+<kbd>Enter</kbd> 只复制不粘贴，<kbd>Ctrl</kbd>+<kbd>P</kbd> 保留，<kbd>Ctrl</kbd>+<kbd>Tab</kbd> 只看图片、文本或文件 |
+| <kbd>Alt</kbd>+<kbd>Tab</kbd> | 窗口切换器 |
+| 中键点击应用 | 默认打开新窗口。开启 *设置 → 任务栏 → 应用 → 中键点击关闭应用* 后改为关闭它的全部窗口 |
+| 拖动窗口预览 | 把窗口移到预览所在位置，也可以移到另一块屏；按 <kbd>Esc</kbd> 还原 |
+| 右键点击 | 打开菜单；在托盘图标上按 <kbd>Shift</kbd>+右键可固定、取消固定或结束对应程序 |
 
-Each of these can be handed back to Windows in the settings.
+以上快捷键都可以在设置中交还给 Windows。
 
-Turn on *Settings → Bar → Floating panels* to open Start, search, quick settings and other panels above the bar without moving its icons.
-If the bar is at the top, panels open below it. Turn the switch off to let the islands expand again.
+开启 *设置 → 任务栏 → 浮动面板* 后，开始、搜索、快速设置等面板会浮在任务栏上方打开，不会推动它的图标。
+任务栏在屏幕顶部时，面板从它下方打开。关掉这个开关则恢复岛本身的展开方式。
 
-To show the bar on the main monitor alone, turn off *Settings → Bar → On every screen*. With a bar on every screen, *Open apps* below it chooses
-whether each shows all open apps or only those with a window on that screen.
+只想在主显示器显示任务栏，关闭 *设置 → 任务栏 → 在每块屏幕上显示*。每块屏都有任务栏时，下面的 *打开的应用*
+选项决定每块屏显示全部打开的应用，还是只显示在那一屏有窗口的应用。
 
-To keep a notification-area icon on the bar, open quick settings and choose *Pin icons* beside *In the background*.
-You can also use *Settings → Bar → Tray icons*. Pinned icons appear together while their apps are running.
-Drag the group to move it. When space runs out, select the count to see the rest in quick settings.
+想把某个托盘图标固定到任务栏上，打开快速设置，在 *在后台* 旁边选择 *固定图标*。
+也可以用 *设置 → 任务栏 → 托盘图标*。固定的图标会在对应程序运行时聚在一起显示。
+拖动这组图标可移动位置。空间不够时，点击数量就能在快速设置里看到其余的图标。
 
-## Your taskbar always comes back
+## 你的任务栏总会回来
 
-Replacing a part of the system is only acceptable if it can never leave you without one.
+替代系统的一部分，前提是绝不能把你扔在一个没有任务栏的系统里。
 
-- What the taskbar was like is written down **before** it is hidden.
-- A second, tiny process waits for the first. When Smooth quits, crashes or is killed, even together with its process tree, that one
-  puts the taskbar back. After a crash it also starts Smooth again, unless it had been running for less than a minute.
-- No system file is touched, nothing is injected into other programs, no administrator rights are needed.
-- If all else fails: `smooth --restore`.
+- 在隐藏任务栏**之前**，先把它的原样完整记录下来。
+- 有一个微小的守护进程盯着主进程。无论是 Smooth 退出、崩溃，还是被连同进程树一起强杀，守护进程都会把任务栏放回来。
+  崩溃后它还会重新启动 Smooth，除非 Smooth 才刚刚启动不到一分钟。
+- 不修改任何系统文件，不向其他程序注入代码，也不需要管理员权限。
+- 万一全都不管用：运行 `smooth --restore`。
 
-## Getting it
+## 获取方式
 
-Download `smooth.exe` from the [latest release](https://github.com/fursonek/smooth/releases/latest). It is one file:
+从[最新发布页](https://github.com/fursonek/smooth/releases/latest)下载 `smooth.exe`，它只有一个文件：
 
 ```
-smooth.exe --try        beside the Windows taskbar, no keys taken
-smooth.exe              the real thing
-smooth.exe --install    copies it to your programs, with a shortcut
+smooth.exe --try        在 Windows 任务栏旁边试用，不接管任何按键
+smooth.exe              正式运行
+smooth.exe --install    复制到你的程序目录并创建快捷方式
 ```
 
-The file is not signed, so Windows may warn about it the first time. To build it yourself, get [Rust](https://rustup.rs) and the
-Visual Studio C++ build tools, and run `cargo build --release`; the program is then in `target\release`.
+文件没有代码签名，首次运行时 Windows 可能会提示。想自己构建，安装 [Rust](https://rustup.rs) 和
+Visual Studio C++ 生成工具，运行 `cargo build --release`，程序会生成在 `target\release` 里。
 
-`--quit` ends it, and `--uninstall` (or *Installed apps* in Windows) removes it. Settings, to-dos and the rest live in
-`%LOCALAPPDATA%\Smooth`; `config.toml` can be edited by hand.
+`--quit` 结束运行，`--uninstall`（或 Windows 的“已安装的应用”）卸载。设置、待办和其他数据都保存在
+`%LOCALAPPDATA%\Smooth`，`config.toml` 也可以手动编辑。
 
-Needs Windows 11 on x64. So far it has run on one build of Windows, 26300.
+需要 x64 的 Windows 11。目前只在 Windows 26300 这一个版本上实际运行过。
 
-**Updates** come from inside. When there is a new version, the pill says so; a click shows what is new, and *Update now* brings
-it. Smooth is back within a second or two, with a running timer still running. If the new version does not start, the old one takes its place
-again. Nothing is installed without that click, and *Settings → About* has a switch to stop looking.
+**更新**在软件内部完成。有新版本时胶囊会提示，点一下查看更新内容，再点 *立即更新* 即可升级。
+Smooth 一两秒内就会回来，正在运行的计时器也不会中断。如果新版本无法启动，旧版本会自动顶替回来。
+不点那一下绝不会安装任何东西；*设置 → 关于* 里有开关可以关闭检查更新。
 
-## What it costs
+## 资源占用
 
-Release build, Ryzen 7 9800X3D, Radeon RX 7900 XTX, Windows 11 build 26300, December 2026:
+正式版构建环境：Ryzen 7 9800X3D、Radeon RX 7900 XTX、Windows 11 26300，2026 年 12 月：
 
-| | |
+| 项目 | 数值 |
 |---|---|
-| Program file | 3.6 MB, nothing beside it |
-| From starting it to seeing the bar | 120–150 ms |
-| Private memory, one 1080p screen | 25 MB; 36 MB after Start has shown its apps |
-| Private memory, three screens | 37 MB |
-| Processor while nothing is touched | 0.4–0.9 % of one core (of sixteen), with the memory, processor and disk islands on |
-| The guard process | under 1 MB |
+| 程序文件 | 3.6 MB，没有其他附带文件 |
+| 从启动到看见任务栏 | 120–150 ms |
+| 私有内存（单块 1080p 屏） | 25 MB；主面板显示过应用后为 36 MB |
+| 私有内存（三块屏） | 37 MB |
+| 无人操作时的处理器占用 | 单核（共十六核）的 0.4–0.9%，已开启内存、处理器和磁盘岛 |
+| 守护进程 | 不到 1 MB |
 
-The interface sleeps between events, and the compositor moves things at the refresh rate of each screen without it. Processor
-time at rest comes from reading the load for the islands every two seconds, and from the sound wave while music plays.
+界面在事件之间休眠，由合成器按每块屏的刷新率移动元素。静止时的处理器时间来自每两秒读取一次岛的负载数据，
+以及音乐播放时的声波绘制。
 
-## Privacy
+## 隐私
 
-There is no telemetry and no account. One thing is on from the start, and can be switched off under *Settings → About*: a few times a
-day Smooth asks GitHub whether there is a new version. GitHub sees what it sees of every visitor, an address and the name of the program. Everything
-else talks to the network only once you switch it on:
+没有遥测，也没有账户。只有一项默认开启、且能在 *设置 → 关于* 中关闭的功能：Smooth 每天几次向 GitHub 询问是否有新版本。
+和任何网站访客一样，GitHub 只会看到访问者地址和程序名。其余网络功能都要你手动开启才会联网：
 
-| | |
+| 功能 | 发送的内容与去向 |
 |---|---|
-| New versions | nothing about you or your computer, to [GitHub](https://github.com/fursonek/smooth/releases) |
-| Weather | what you type to find your town, then its coordinates, to [Open-Meteo](https://open-meteo.com) |
-| GitHub activity | your public contributions page, once you enter a user name |
-| Calendars | the `.ics` addresses you add |
-| AI plan limits | the `https://` addresses you add, if any |
+| 新版本 | 不发送关于你或电脑的信息，发往 [GitHub](https://github.com/fursonek/smooth/releases) |
+| 天气 | 你为查城市输入的文字，之后是该城市的经纬度，发往 [Open-Meteo](https://open-meteo.com) |
+| GitHub 动态 | 你填写的用户名的公开贡献页 |
+| 日历 | 你添加的 `.ics` 地址 |
+| AI 额度 | 你自行添加的 `https://` 地址（如有） |
 
-Login codes are found by looking at notifications on your computer, and stay there. The clipboard list, pictures included, is
-a folder on your computer and nothing else. It can be switched off, and leaves out what password managers mark as private. AI plan limits come from files T3 Code and Codex keep on your computer and from the
-status line of Claude Code, which you can connect in the settings; Smooth never signs in anywhere for them. The pictures of
-people in notifications come from the list of notifications Windows keeps.
+登录验证码是通过读取本机通知找到的，也留在本机。剪贴板列表（包括图片）只是电脑上的一个文件夹，别无其他。
+它可以关闭，并会自动排除密码管理器标记为私密的内容。AI 额度来自 T3 Code 和 Codex 保存在本机的文件，
+以及 Claude Code 的状态行（可在设置里连接）；Smooth 从不替它们登录任何账户。通知里的头像来自 Windows 保存的通知列表。
 
-## Limits from anywhere
+## 任意来源的额度
 
-*Settings → AI limits → Something else* takes the path of a JSON file or an `https://` address. Whatever can write this
-can put a limit on the bar:
+*设置 → AI 额度 → 其他来源* 接受一个 JSON 文件路径或 `https://` 地址。任何能写出这种 JSON 的东西，都能把额度放到任务栏上：
 
 ```json
 {
@@ -167,36 +162,34 @@ can put a limit on the bar:
 }
 ```
 
-`used` is a percentage unless there is an `of`. `resets_at` is a date or Unix seconds, `minutes` is how long the limit runs; both
-may be left out. For several accounts, give a list of these, or `{"accounts": [...]}`. The file is read again every few minutes.
+`used` 默认是百分比，除非同时给了 `of`。`resets_at` 是日期或 Unix 秒数，`minutes` 是额度的周期时长；两者都可省略。
+多个账户时，给这些对象组成的列表，或 `{"accounts": [...]}`。文件每隔几分钟会重新读取一次。
 
-## Known limits
+## 已知限制
 
-- Virtual desktops and Win+Tab stay with Windows.
-- Night light and casting have no public interface, so those tiles open the page Windows has for them.
-- While a program that runs as administrator is in front, Windows keeps its keys from normal programs, so the Windows key and
-  Alt+Tab behave as usual there.
-- Some parts have only been tested with made-up data, because the computer they were written on does not have the hardware:
-  battery, laptop brightness, joining a Wi-Fi network.
-- Not tried at all: touch screens, input method editors, games in exclusive full screen, ARM64.
+- 虚拟桌面和 Win+Tab 仍由 Windows 自己负责。
+- 夜间模式和投屏没有公开接口，所以这些按钮会打开 Windows 自带的对应设置页。
+- 当前台运行的是管理员权限的程序时，Windows 会把它的按键与普通程序隔开，因此 Windows 键和 Alt+Tab 在这些窗口前表现如常。
+- 部分功能只用模拟数据测过，因为写它的电脑没有对应硬件：电池、笔记本亮度、加入 Wi-Fi。
+- 完全没测过：触摸屏、输入法编辑器（IME）、独占全屏游戏、ARM64。
 
-## The code
+## 代码
 
-| | |
+| 目录 | 内容 |
 |---|---|
-| [`crates/motion`](crates/motion) | springs that can be interrupted at any moment |
-| [`crates/shapes`](crates/shapes) | colours, palettes from a wallpaper, rectangles |
-| [`crates/compose`](crates/compose) | glass, shadows, text and springs on the Windows compositor |
-| [`crates/core`](crates/core) | everything decided without asking Windows; fully unit-tested |
-| [`crates/platform`](crates/platform) | windows, sound, media, notifications, network, taskbar |
-| [`crates/shell`](crates/shell) | the program |
+| [`crates/motion`](crates/motion) | 可随时打断的弹簧动效 |
+| [`crates/shapes`](crates/shapes) | 颜色、壁纸配色、矩形 |
+| [`crates/compose`](crates/compose) | Windows 合成器上的玻璃、阴影、文字和弹簧 |
+| [`crates/core`](crates/core) | 无需询问 Windows 即可决定的逻辑，全部有单元测试 |
+| [`crates/platform`](crates/platform) | 窗口、声音、媒体、通知、网络、任务栏 |
+| [`crates/shell`](crates/shell) | 主程序 |
 
-[docs/DESIGN.md](docs/DESIGN.md) explains how it works and why. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
-The film and the banner above are code too: see [`film`](film).
+[docs/DESIGN.md](docs/DESIGN.md) 解释它的工作原理和原因。[CONTRIBUTING.md](CONTRIBUTING.md) 说明如何参与修改。
+上方的宣传图和宣传片本身也是代码：见 [`film`](film)。
 
-## Licence
+## 许可证
 
-The program is free software under the [GNU GPL, version 3](LICENSE). `motion`, `shapes` and `compose` can be used in anything, under
-MIT or Apache 2.0. Weather data by [Open-Meteo](https://open-meteo.com), CC BY 4.0.
+本程序是采用 [GNU GPL v3](LICENSE) 许可证的自由软件。`motion`、`shapes` 和 `compose` 三个库按 MIT 或 Apache 2.0 授权，可用于任何项目。
+天气数据来自 [Open-Meteo](https://open-meteo.com)，许可证 CC BY 4.0。
 
-Smooth is an independent project, not affiliated with or endorsed by Microsoft. Windows is a trademark of Microsoft.
+Smooth 是独立项目，与 Microsoft 无隶属或背书关系。Windows 是 Microsoft 的商标。
